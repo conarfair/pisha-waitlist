@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PISHA — Juicy From the Inside, Out</title>
+<meta name="description" content="The erotic wellness brand for women living life after baby. Built a baby. Still a babe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+<style>
+  @font-face {
+    font-family: 'Recoleta';
+    src: url('dossier/02. TYPOGRAPHY/Latinotype - Recoleta Regular.otf') format('opentype');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'NimbusSans';
+    src: url('fonts/headline-font.otf') format('opentype');
+    font-weight: 400;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --deep-red: #600006;
+    --cherry: #870008;
+    --hot-red: #C80012;
+    --blush: #CF706E;
+    --white: #FFFFFF;
+    --babydoll: #FC7AA5;
+    --cream: #FAF5F0;
+    --black: #1A1A1A;
+  }
+
+  body {
+    font-family: 'Recoleta', 'Playfair Display', Georgia, serif;
+    background: var(--cream);
+    color: var(--deep-red);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === LAYOUT === */
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    position: relative;
+  }
+
+  /* === BACKGROUND GLOW === */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(200, 0, 18, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .page::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(252, 122, 165, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* === STRAWBERRY === */
+  .bg-berry {
+    position: absolute;
+    bottom: -40px;
+    right: -20px;
+    width: 280px;
+    opacity: 0.06;
+    pointer-events: none;
+    transform: rotate(-15deg);
+  }
+
+  /* === LOGO === */
+  .logo {
+    width: 200px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s ease-out;
+    filter: brightness(0.9);
+  }
+
+  /* === HEADLINE === */
+  .headline {
+    font-family: 'NimbusSans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(24px, 4.5vw, 38px);
+    font-weight: 400;
+    color: var(--deep-red);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+    animation: fadeUp 0.8s ease-out 0.1s both;
+  }
+  .headline em {
+    font-style: italic;
+    color: var(--babydoll);
+    display: block;
+  }
+
+  /* === SUBLINE === */
+  .subline {
+    font-size: clamp(15px, 2.5vw, 18px);
+    color: var(--black);
+    text-align: center;
+    max-width: 420px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    opacity: 0.7;
+    animation: fadeUp 0.8s ease-out 0.2s both;
+  }
+
+  /* === BENEFIT PILLS === */
+  .benefits {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s ease-out 0.25s both;
+  }
+  .pill {
+    font-family: 'Recoleta', 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--cherry);
+    padding: 8px 20px;
+    border-radius: 999px;
+  }
+  .pill.alt {
+    background: transparent;
+    color: var(--cherry);
+    border: 1.5px solid var(--cherry);
+  }
+
+  /* === DIVIDER === */
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: var(--babydoll);
+    margin: 0 auto 32px;
+    animation: fadeUp 0.8s ease-out 0.28s both;
+  }
+
+  /* === EMAIL FORM === */
+  .form-wrap {
+    width: 100%;
+    max-width: 400px;
+    animation: fadeUp 0.8s ease-out 0.3s both;
+  }
+
+  .email-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .email-input {
+    font-family: 'Recoleta', 'Playfair Display', Georgia, serif;
+    font-size: 15px;
+    padding: 18px 24px;
+    border: 2px solid rgba(96, 0, 6, 0.12);
+    border-radius: 60px;
+    background: var(--white);
+    color: var(--deep-red);
+    outline: none;
+    transition: all 0.3s;
+    text-align: center;
+  }
+  .email-input::placeholder {
+    color: var(--blush);
+    opacity: 0.6;
+    font-style: italic;
+  }
+  .email-input:focus {
+    border-color: var(--cherry);
+    box-shadow: 0 0 0 4px rgba(135, 0, 8, 0.06);
+  }
+
+  .submit-btn {
+    font-family: 'Recoleta', 'Playfair Display', Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    padding: 18px 32px;
+    background: var(--deep-red);
+    color: var(--white);
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+  }
+  .submit-btn:hover {
+    background: var(--hot-red);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(96, 0, 6, 0.25);
+  }
+  .submit-btn:hover::after {
+    transform: translateX(100%);
+  }
+
+  /* === MICRO COPY === */
+  .micro {
+    font-size: 12px;
+    color: var(--blush);
+    text-align: center;
+    margin-top: 14px;
+    opacity: 0.6;
+    font-style: italic;
+    animation: fadeUp 0.8s ease-out 0.35s both;
+  }
+
+  /* === FOOTER === */
+  .footer-line {
+    font-size: 14px;
+    color: var(--deep-red);
+    margin-top: 56px;
+    text-align: center;
+    font-style: italic;
+    opacity: 0.5;
+    animation: fadeUp 0.8s ease-out 0.5s both;
+    letter-spacing: 0.5px;
+  }
+
+  /* === SUCCESS STATE === */
+  .success-msg {
+    display: none;
+    text-align: center;
+    animation: fadeUp 0.6s ease-out;
+  }
+  .success-msg h3 {
+    font-size: 28px;
+    color: var(--deep-red);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .success-msg p {
+    font-size: 16px;
+    color: var(--black);
+    line-height: 1.7;
+    opacity: 0.7;
+  }
+  .success-msg .emoji {
+    font-size: 40px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === MOBILE === */
+  @media (max-width: 480px) {
+    .page { padding: 40px 20px; }
+    .logo { width: 160px; }
+    .benefits { flex-wrap: wrap; justify-content: center; }
+    .bg-berry { width: 180px; bottom: -20px; right: -10px; }
+    .email-input, .submit-btn { font-size: 14px; padding: 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  
+  <img src="brand_guide/LOGO + ASSETS/Berries_Strawberry_Pink.png" alt="" class="bg-berry">
+  
+  <img src="brand_guide/LOGO + ASSETS/PISHA_Logo-05.png" alt="PISHA" class="logo">
+  
+  <h1 class="headline">You built a baby.<em>But you're still a babe.</em></h1>
+  
+  <p class="subline">Something juicy is coming.</p>
+  
+  <div class="form-wrap">
+    <form class="email-form" id="waitlistForm" onsubmit="handleSubmit(event)">
+      <input type="email" class="email-input" placeholder="your email, honey" required>
+      <button type="submit" class="submit-btn">Join the Waitlist</button>
+    </form>
+    <div class="success-msg" id="successMsg">
+      <span class="emoji">🍓</span>
+      <h3>You're in, babe</h3>
+      <p>We'll let you know the moment PISHA is ready.<br>First taste goes to you.</p>
+    </div>
+  </div>
+
+  <p class="micro">Be the first to find out when PISHA is ready 🍓</p>
+
+</div>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('waitlistForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
