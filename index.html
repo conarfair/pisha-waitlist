@@ -298,7 +298,7 @@
   <p class="subline">Something juicy is coming.</p>
   
   <div class="form-wrap">
-    <form class="email-form" id="waitlistForm" action="https://club.us2.list-manage.com/subscribe/post?u=c15618c163e6072a075c6ddbf&amp;id=f78246fa25&amp;f_id=00076fe1f0" method="post" target="_blank" onsubmit="showSuccess()">
+    <form class="email-form" id="waitlistForm">
       <input type="email" name="EMAIL" class="email-input" placeholder="your email, honey" required>
       <div aria-hidden="true" style="position:absolute;left:-5000px;"><input type="text" name="b_c15618c163e6072a075c6ddbf_f78246fa25" tabindex="-1" value=""></div>
       <button type="submit" class="submit-btn">Join the Waitlist</button>
@@ -315,12 +315,24 @@
 </div>
 
 <script>
-function showSuccess() {
-  setTimeout(function() {
-    document.getElementById('waitlistForm').style.display = 'none';
+document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var form = this;
+  var email = form.querySelector('input[name="EMAIL"]').value;
+  var bot = form.querySelector('input[name="b_c15618c163e6072a075c6ddbf_f78246fa25"]').value;
+  
+  var url = 'https://club.us2.list-manage.com/subscribe/post-json?u=c15618c163e6072a075c6ddbf&id=f78246fa25&f_id=00076fe1f0&EMAIL=' + encodeURIComponent(email) + '&b_c15618c163e6072a075c6ddbf_f78246fa25=' + encodeURIComponent(bot) + '&c=mailchimpCallback';
+
+  window.mailchimpCallback = function(resp) {
+    form.style.display = 'none';
     document.getElementById('successMsg').style.display = 'block';
-  }, 300);
-}
+    document.head.removeChild(script);
+  };
+
+  var script = document.createElement('script');
+  script.src = url;
+  document.head.appendChild(script);
+});
 </script>
 
 </body>
