@@ -298,8 +298,9 @@
   <p class="subline">Something juicy is coming.</p>
   
   <div class="form-wrap">
-    <form class="email-form" id="waitlistForm" onsubmit="handleSubmit(event)">
-      <input type="email" class="email-input" placeholder="your email, honey" required>
+    <form class="email-form" id="waitlistForm" action="https://club.us2.list-manage.com/subscribe/post?u=c15618c163e6072a075c6ddbf&amp;id=f78246fa25&amp;f_id=00076fe1f0" method="post" target="_blank" onsubmit="showSuccess()">
+      <input type="email" name="EMAIL" class="email-input" placeholder="your email, honey" required>
+      <div aria-hidden="true" style="position:absolute;left:-5000px;"><input type="text" name="b_c15618c163e6072a075c6ddbf_f78246fa25" tabindex="-1" value=""></div>
       <button type="submit" class="submit-btn">Join the Waitlist</button>
     </form>
     <div class="success-msg" id="successMsg">
@@ -314,10 +315,11 @@
 </div>
 
 <script>
-function handleSubmit(e) {
-  e.preventDefault();
-  document.getElementById('waitlistForm').style.display = 'none';
-  document.getElementById('successMsg').style.display = 'block';
+function showSuccess() {
+  setTimeout(function() {
+    document.getElementById('waitlistForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }, 300);
 }
 </script>
 
